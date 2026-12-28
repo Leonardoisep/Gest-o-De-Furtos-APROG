@@ -8,10 +8,17 @@ int ano;
 int hora;
 int minuto;
 }Datahora
-typedef Ocorrência{
-int esnum;
-int nloja;
-int tipo;
-Datahora
+typedef Ocorrencia{
+int id;
+char loja;
+char tipo de ocorrencia;
+Datahora datahora;
+}
+typedef Artigo{
+int id;
+char descricao[];
+float valor estimado;
+int quantia roubada;
+Ocorrencia ocorrencia id;
 }
 #endif // DADOS
