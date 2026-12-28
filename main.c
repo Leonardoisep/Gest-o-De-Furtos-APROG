@@ -4,6 +4,7 @@
 
 int main()
 {
-    printf("Hello world!\n");
+    printf("Olaaaa!\n");
     return 0;
 }
+
