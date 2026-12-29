@@ -7,8 +7,8 @@
 /* Devolve a posicao da ocorrencia com este ID, ou -1 se nao existir */
 int procurarOcorrencia(Ocorrencia v[], int n, int id)
 {
-    int i, pos = -1;
-    for (i = 0; i < n && pos == -1; i++)
+    int pos = -1;
+    for (int i = 0; i < n && pos == -1; i++)
         if (v[i].id == id)
             pos = i;
     return pos;
@@ -16,7 +16,8 @@ int procurarOcorrencia(Ocorrencia v[], int n, int id)
 
 void mostrarEstado(int estado)
 {
-    switch (estado) {
+    switch (estado) 
+    {
         case ESTADO_PARTICIPADA:     printf("Participada"); break;
         case ESTADO_EM_INVESTIGACAO: printf("Em Investigacao"); break;
         case ESTADO_RESOLVIDA:       printf("Resolvida"); break;
@@ -30,11 +31,12 @@ void adicionarOcorrencia(Ocorrencia v[], int *n, int *proximoId)
     Ocorrencia o;
     int tipo;
 
-    if (*n == MAX_OCORRENCIAS) {
+    if (*n == MAX_OCORRENCIAS) 
+    {
         printf("Limite de ocorrencias atingido.\n");
         return;
     }
-    lerTexto("Loja: ", o.loja, TAM_NOME);
+    lerTexto ("Loja: ", o.loja, TAM_NOME);
 
     /* o tipo e texto: o menu evita escritas diferentes */
     tipo = lerInteiro("Tipo (1-Artigo, 2-Varios, 3-Tentativa): ", 1, 3);
@@ -63,11 +65,11 @@ void adicionarOcorrencia(Ocorrencia v[], int *n, int *proximoId)
 
 void listarOcorrencias(Ocorrencia v[], int n)
 {
-    int i;
-
     if (n == 0)
         printf("Nao ha ocorrencias.\n");
-    for (i = 0; i < n; i++) {
+    
+    for (int i = 0; i < n; i++) 
+    {
         printf("#%d | %s | %02d/%02d/%d %02d:%02d | %s | ",
                v[i].id, v[i].loja,
                v[i].datahora.dia, v[i].datahora.mes, v[i].datahora.ano,
@@ -83,7 +85,8 @@ void atualizarEstado(Ocorrencia v[], int n)
     int pos = procurarOcorrencia(v, n,
                   lerInteiro("ID da ocorrencia: ", 1, 1000000));
 
-    if (pos == -1) {
+    if (pos == -1)
+    {
         printf("Ocorrencia inexistente.\n");
         return;
     }
@@ -99,11 +102,12 @@ void atualizarEstado(Ocorrencia v[], int n)
 
 void removerOcorrencia(Ocorrencia v[], int *n, Artigo a[], int *nArtigos)
 {
-    int i, id, pos;
+    int id, pos;
 
     id = lerInteiro("ID da ocorrencia: ", 1, 1000000);
     pos = procurarOcorrencia(v, *n, id);
-    if (pos == -1) {
+    if (pos == -1)
+    {
         printf("Ocorrencia inexistente.\n");
         return;
     }
@@ -111,7 +115,7 @@ void removerOcorrencia(Ocorrencia v[], int *n, Artigo a[], int *nArtigos)
         return;
 
     removerArtigosDaOcorrencia(a, nArtigos, id);
-    for (i = pos; i < *n - 1; i++)
+    for (int i = pos; i < *n - 1; i++)
         v[i] = v[i + 1];
     (*n)--;
     printf("Removida.\n");
