@@ -1,4 +1,4 @@
-//Defenir o nome da biblioteca de dados
+//Definir o nome da biblioteca de dados
 #ifndef DADOS_H
 #define DADOS_H
 //Tamanho das variáveis Char
@@ -41,5 +41,11 @@ typedef struct Artigo
 } Artigo;
 
 
+typedef struct Sistema{
+Ocorrencia *ocorrencias;
+int totalOcorrencias;
+Artigo *artigos;
+int totalArtigos;
+}Sistema;
 
 #endif // DADOS
