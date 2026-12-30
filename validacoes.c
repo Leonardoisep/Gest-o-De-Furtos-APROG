@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "utils.h"
+#include "validacoes.h"
  
 /* Le e deita fora o que sobrou na linha (incluindo o Enter) */
 void limparBuffer()

@@ -1,7 +1,7 @@
 //Definir o nome da biblioteca de dados
 #ifndef DADOS_H
 #define DADOS_H
-//Tamanho das vari·veis Char
+//Tamanho das vari√°veis Char
 #define TAM_NOME 100
 // Estados possiveis de uma ocorrencia
 #define ESTADO_PARTICIPADA     1
@@ -37,15 +37,8 @@ typedef struct Artigo
     float valorEstimado;
     int quantidadeRoubada;
     int idOcorrencia;
-    int recuperado; //0 = N„o recuperado e 1 = recuperado
+    int recuperado; //0 = N√£o recuperado e 1 = recuperado
 } Artigo;
 
 
-typedef struct Sistema{
-Ocorrencia *ocorrencias;
-int totalOcorrencias;
-Artigo *artigos;
-int totalArtigos;
-}Sistema;
-
-#endif // DADOS
+#endif // DADOS_H

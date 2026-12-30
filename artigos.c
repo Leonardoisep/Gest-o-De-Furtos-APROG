@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "artigos.h"
 #include "ocorrencias.h"
-#include "utils.h"
+#include "validacoes.h"
  
 int procurarArtigo(Artigo a[], int n, int id)
 {
@@ -106,5 +106,51 @@ void removerArtigosDaOcorrencia(Artigo a[], int *n, int idOcorrencia)
     for (int i = *n - 1; i >= 0; i--)
         if (a[i].idOcorrencia == idOcorrencia)
             apagarArtigo(a, n, i);
+}
+
+/* Lista apenas os artigos associados a uma ocorrencia especifica */
+void listarArtigosDaOcorrencia(Artigo a[], int n, int idOcorrencia)
+{
+    int encontrou = 0;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (a[i].idOcorrencia == idOcorrencia)
+        {
+            printf("  Artigo %d | %s | %.2f EUR | qtd %d | %s\n",
+                   a[i].id, a[i].descricao, a[i].valorEstimado,
+                   a[i].quantidadeRoubada,
+                   a[i].recuperado ? "Recuperado" : "Por recuperar");
+            encontrou = 1;
+        }
+    }
+
+    if (!encontrou)
+        printf("  (Sem artigos associados a esta ocorrencia.)\n");
+}
+
+/* Soma valorEstimado * quantidadeRoubada de todos os artigos da ocorrencia */
+float calcularValorOcorrencia(Artigo a[], int n, int idOcorrencia)
+{
+    float total = 0.0f;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (a[i].idOcorrencia == idOcorrencia)
+            total += a[i].valorEstimado * a[i].quantidadeRoubada;
+    }
+
+    return total;
+}
+
+/* Devolve 1 se todos os artigos da ocorrencia ja estiverem recuperados, 0 caso contrario */
+int todosArtigosRecuperados(Artigo a[], int n, int idOcorrencia)
+{
+    for (int i = 0; i < n; i++)
+    {
+        if (a[i].idOcorrencia == idOcorrencia && a[i].recuperado == 0)
+            return 0;
+    }
+    return 1;
 }
  

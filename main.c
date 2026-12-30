@@ -1,63 +1,114 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "dados.h"
+#include "validacoes.h"
+#include "ocorrencias.h"
+#include "artigos.h"
+#include "relatorios.h"
+#include "ficheiros.h"
 
-void Mostrarmenu(){
-printf("###################GESTAO DE FURTOS###################\n");
-printf("Escolha uma das opcoes abaixo:/n");
-printf("1- Adicionar Ocorrência");
-printf("2- Remover Ocorrência");
-printf("3- Listar todas as Ocorrência");
-printf("4- Listar Ocorrência por data e hora");
-printf("5- Atualizar estado Ocorrência");
-printf("6- Associar Artigo Roubado");
-printf("7- Remover Artigo Roubado");
-printf("8- Listar todos os artigos Roubados");
-printf("9- Registar Recuperacao do Artigo");
-printf("0- Sair");
+void mostrarMenu()
+{
+    printf("\n################### GESTAO DE FURTOS ###################\n");
+    printf("Escolha uma das opcoes abaixo:\n");
+    printf(" 1- Adicionar Ocorrencia\n");
+    printf(" 2- Remover Ocorrencia\n");
+    printf(" 3- Listar todas as Ocorrencias\n");
+    printf(" 4- Listar Ocorrencias ordenadas por data e hora\n");
+    printf(" 5- Atualizar estado de uma Ocorrencia\n");
+    printf(" 6- Associar Artigo Roubado a uma Ocorrencia\n");
+    printf(" 7- Remover Artigo Roubado\n");
+    printf(" 8- Listar todos os Artigos Roubados\n");
+    printf(" 9- Registar Recuperacao de um Artigo\n");
+    printf("10- Pesquisar Ocorrencias por Loja\n");
+    printf("11- Ver Estatisticas do Sistema\n");
+    printf("12- Guardar Dados em Ficheiro\n");
+    printf(" 0- Guardar e Sair\n");
+    printf("########################################################\n");
 }
 
 int main()
 {
-  Sistema sis = {NULL, 0, NULL, 0};
-  int opcao;
-  do{
-        Mostrarmenu()
-        scanf("%d", &opcao);
-         switch(opcao)
-            case 1
-                printf("Opcao 1 em construcao...\n")
-                break;
-            case 2
-                printf("Opcao 2 em construcao...\n")
-                break;
-            case 3
-                printf("Opcao 3 em construcao...\n")
-                break;
-            case 4
-                printf("Opcao 4 em construcao...\n")
-                break;
-            case 5
-                printf("Opcao 5 em construcao...\n")
-                break;
-            case 6
-                printf("Opcao 6 em construcao...\n")
-                break;
-            case 7
-                printf("Opcao 7 em construcao...\n")
-                break;
-            case 8
-                printf("Opcao 8 em construcao...\n")
-                break;
-            case 9
-                printf("Opcao 9 em construcao...\n")
-                break;
-            case 0
-                printf("A sair....\n");
-                default
-                printf("Opcao invalida!\n")
-          } while(opcao != 0);
-          free(sis.ocorrencias);
-          free(sis.artigos);
-}
+    Ocorrencia ocorrencias[MAX_OCORRENCIAS];
+    Artigo artigos[MAX_ARTIGOS];
+    int totalOcorrencias = 0;
+    int totalArtigos = 0;
+    int proximoIdOc = 1;
+    int proximoIdArt = 1;
+    int opcao;
 
+    /* Tenta carregar dados guardados de sessoes anteriores */
+    if (carregarDados(ocorrencias, &totalOcorrencias, &proximoIdOc,
+                      artigos, &totalArtigos, &proximoIdArt))
+    {
+        printf("Dados carregados: %d ocorrencia(s) e %d artigo(s).\n",
+               totalOcorrencias, totalArtigos);
+    }
+    else
+    {
+        printf("Nenhum ficheiro anterior encontrado. A iniciar sistema vazio.\n");
+    }
+
+    do
+    {
+        mostrarMenu();
+        opcao = lerInteiro("Opcao: ", 0, 12);
+
+        switch (opcao)
+        {
+        case 1:
+            adicionarOcorrencia(ocorrencias, &totalOcorrencias, &proximoIdOc);
+            break;
+        case 2:
+            removerOcorrencia(ocorrencias, &totalOcorrencias,
+                              artigos, &totalArtigos);
+            break;
+        case 3:
+            listarOcorrencias(ocorrencias, totalOcorrencias,
+                              artigos, totalArtigos);
+            break;
+        case 4:
+            listarOcorrenciasOrdenadas(ocorrencias, totalOcorrencias,
+                                       artigos, totalArtigos);
+            break;
+        case 5:
+            atualizarEstado(ocorrencias, totalOcorrencias,
+                            artigos, totalArtigos);
+            break;
+        case 6:
+            adicionarArtigo(artigos, &totalArtigos, &proximoIdArt,
+                            ocorrencias, totalOcorrencias);
+            break;
+        case 7:
+            removerArtigo(artigos, &totalArtigos);
+            break;
+        case 8:
+            listarArtigos(artigos, totalArtigos);
+            break;
+        case 9:
+            recuperarArtigo(artigos, totalArtigos);
+            break;
+        case 10:
+            listarOcorrenciasPorLoja(ocorrencias, totalOcorrencias,
+                                     artigos, totalArtigos);
+            break;
+        case 11:
+            mostrarEstatisticas(ocorrencias, totalOcorrencias,
+                                artigos, totalArtigos);
+            break;
+        case 12:
+            if (guardarDados(ocorrencias, totalOcorrencias, proximoIdOc,
+                             artigos, totalArtigos, proximoIdArt))
+                printf("Dados guardados com sucesso em '%s'.\n", FICHEIRO_DADOS);
+            break;
+        case 0:
+            if (guardarDados(ocorrencias, totalOcorrencias, proximoIdOc,
+                             artigos, totalArtigos, proximoIdArt))
+                printf("Dados guardados com sucesso.\n");
+            printf("A sair do programa...\n");
+            break;
+        }
+    } while (opcao != 0);
+
+    return 0;
+}
