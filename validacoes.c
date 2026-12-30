@@ -6,7 +6,8 @@
 void limparBuffer()
 {
     int c;
-    do {
+    do 
+    {
         c = getchar();
     } while (c != '\n' && c != EOF);
 }
@@ -15,10 +16,12 @@ void limparBuffer()
 void lerTexto(char msg[], char s[], int tam)
 {
     int n;
-    do {
+    do 
+    {
         printf("%s", msg);
-        fgets(s, tam, stdin);
+        fgets (s, tam, stdin);
         n = strlen(s);
+     
         if (n > 0 && s[n - 1] == '\n')
             s[n - 1] = '\0';        /* tira o Enter */
         else
@@ -30,31 +33,33 @@ void lerTexto(char msg[], char s[], int tam)
 int lerInteiro(char msg[], int min, int max)
 {
     int n, lidos, valido;
-    do {
+    do
+     {
         printf("%s", msg);
         lidos = scanf("%d", &n);    /* scanf devolve quantos valores leu */
         limparBuffer();
         valido = lidos == 1 && n >= min && n <= max;
-        if (!valido)
+        if (valido != 1)
             printf("Valor invalido (entre %d e %d).\n", min, max);
-    } while (!valido);
+    } while (valido != 1);
     return n;
 }
  
 /* Le um valor positivo (usar ponto: 9.99) */
 float lerValor(char msg[])
 {
-    float v;
+    float valor;
     int lidos, valido;
-    do {
+    do 
+    {
         printf("%s", msg);
-        lidos = scanf("%f", &v);
+        lidos = scanf("%f", &valor);
         limparBuffer();
-        valido = lidos == 1 && v > 0;
-        if (!valido)
+        valido = lidos == 1 && valor > 0;
+        if (valido != 1)
             printf("Valor invalido.\n");
-    } while (!valido);
-    return v;
+    } while (valido != 1);
+    return valor;
 }
  
 /* Devolve 1 se a resposta comecar por 's' */
@@ -62,6 +67,10 @@ int confirmar(char msg[])
 {
     char r[10];
     lerTexto(msg, r, 10);
-    return r[0] == 's' || r[0] == 'S';
+
+    if (r[0] == 's' || r[0] == 'S')
+        return 1;
+    else
+        return 0;
 }
  
